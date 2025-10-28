@@ -1,4 +1,4 @@
-import { CartItem } from "@/store/store";
+import { CartItem } from "@/features/cart/cartSlice";
 
 interface OrderSummeryProps {
   items: CartItem[];

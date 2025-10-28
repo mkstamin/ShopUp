@@ -1,6 +1,4 @@
-"use client";
-
-import { Product } from "@/store/store";
+import { Product } from "@/features/cart/cartSlice";
 import ProductCard from "./ProductCard";
 
 interface ProductGridProps {

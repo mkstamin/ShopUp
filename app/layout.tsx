@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "ShopUp - E-Commerce Store",
   description:
     "Modern e-commerce application built with Next.js and Tailwind CSS",
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export default function RootLayout({
