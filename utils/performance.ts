@@ -4,10 +4,6 @@ import { Product } from "@/features/cart/cartSlice";
 
 /**
  * Efficiently finds the top 10 products from a large dataset based on rating and price.
- * Uses a single pass algorithm with O(n) time complexity and O(10) space complexity.
- *
- * Algorithm: Maintains a min-heap of top 10 products, comparing by rating (primary)
- * and price (secondary). This is more efficient than sorting the entire array.
  */
 export function getTopProductsByRatingAndPrice(
   products: Product[],
@@ -34,7 +30,7 @@ export function getTopProductsByRatingAndPrice(
 }
 
 /**
- * Filters products by category with O(n) time complexity
+ * Filters products by category
  */
 export function filterProductsByCategory(
   products: Product[],

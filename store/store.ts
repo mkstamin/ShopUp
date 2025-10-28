@@ -10,27 +10,6 @@ const persistConfig = {
   whitelist: ["cart", "theme"],
 };
 
-// const cartPersistConfig = {
-//   key: "cart",
-//   storage,
-//   whitelist: ["items"],
-// };
-
-// const themePersistConfig = {
-//   key: "theme",
-//   storage,
-//   whitelist: ["isDark"],
-// };
-
-// const persistedCartReducer = persistReducer(
-//   cartPersistConfig,
-//   cartSliceReducer
-// );
-// const persistedThemeReducer = persistReducer(
-//   themePersistConfig,
-//   themeSliceReducer
-// );
-
 const combinedReducer = combineReducers({
   cart: cartReducer,
   theme: themeReducer,
