@@ -1,6 +1,6 @@
 "use client";
 
-import { Product } from "@/lib/store";
+import { Product } from "@/features/cart/cartSlice";
 import { filterProductsByCategory } from "@/utils/performance";
 import { useEffect, useState } from "react";
 import CompactProductCard from "./CompactProductCard";

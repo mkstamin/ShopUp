@@ -1,6 +1,6 @@
 "use client";
 
-import type { Product } from "@/lib/store";
+import { Product } from "@/store/store";
 import ProductCard from "./ProductCard";
 
 interface ProductGridProps {

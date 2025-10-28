@@ -1,7 +1,7 @@
 "use client";
 
 import CartItemComponent from "@/components/CartItemComponent";
-import { useCart } from "@/lib/store";
+import useCart from "@/hooks/useCart";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 

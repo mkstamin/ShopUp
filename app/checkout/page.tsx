@@ -1,15 +1,13 @@
 "use client";
 
-import type React from "react";
-
 import OrderComplete from "@/components/OrderComplete";
 import OrderSummery from "@/components/OrderSummery";
 import PaymentInformation from "@/components/PaymentInformation";
 import ShippingInformation from "@/components/ShippingInformation";
-import { useCart } from "@/lib/store";
+import useCart from "@/hooks/useCart";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import React, { useState } from "react";
 
 export interface FormDataType {
   firstName: string;

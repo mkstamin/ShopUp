@@ -1,6 +1,7 @@
 "use client";
 
-import { useCart, useTheme } from "@/lib/store";
+import useCart from "@/hooks/useCart";
+import useTheme from "@/hooks/useTheme";
 import { Moon, ShoppingCart, Sun } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -28,7 +29,7 @@ const Header = () => {
             <div className="h-8 w-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold">
               S
             </div>
-            <span className="text-xl font-bold text-foreground">ShopHub</span>
+            <span className="text-xl font-bold text-foreground">ShopUp</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">

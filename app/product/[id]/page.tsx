@@ -2,8 +2,9 @@
 
 import ProductImageGallery from "@/components/ProductImageGallery";
 import RelatedProducts from "@/components/RelatedProducts";
-import type { Product } from "@/lib/store";
-import { useCart } from "@/lib/store";
+import { Product } from "@/features/cart/cartSlice";
+import useCart from "@/hooks/useCart";
+
 import { ArrowLeft, Minus, Plus, ShoppingCart, Star } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

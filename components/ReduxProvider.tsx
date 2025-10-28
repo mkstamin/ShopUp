@@ -1,7 +1,7 @@
 "use client";
 
-import { persistor, store } from "@/lib/store";
-import type { ReactNode } from "react";
+import { persistor, store } from "@/store/store";
+import { ReactNode } from "react";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
 

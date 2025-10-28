@@ -1,7 +1,7 @@
 "use client";
 
 import ProductGrid from "@/components/ProductGrid";
-import type { Product } from "@/lib/store";
+import { Product } from "@/features/cart/cartSlice";
 import {
   filterProductsByCategory,
   getTopProductsByRatingAndPrice,
@@ -9,6 +9,8 @@ import {
 } from "@/utils/performance";
 import { Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+
+type sortType = "featured" | "price-low" | "price-high" | "rating";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -19,9 +21,7 @@ export default function Home() {
   const [categories, setCategories] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [sortBy, setSortBy] = useState<
-    "featured" | "price-low" | "price-high" | "rating"
-  >("featured");
+  const [sortBy, setSortBy] = useState<sortType>("featured");
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -117,7 +117,7 @@ export default function Home() {
         {/* Hero Section */}
         <div className="mb-12">
           <h1 className="text-4xl font-bold text-foreground mb-2">
-            Welcome to ShopHub
+            Welcome to ShopUp
           </h1>
           <p className="text-lg text-muted-foreground">
             Discover amazing products at great prices
@@ -142,7 +142,7 @@ export default function Home() {
             {/* Sort Dropdown */}
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as any)}
+              onChange={(e) => setSortBy(e.target.value as sortType)}
               className="rounded-lg border border-border bg-card px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             >
               <option value="featured">Featured</option>

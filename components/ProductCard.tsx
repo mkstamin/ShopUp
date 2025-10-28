@@ -1,13 +1,11 @@
 "use client";
 
-import type React from "react";
-
-import type { Product } from "@/lib/store";
-import { useCart } from "@/lib/store";
+import { Product } from "@/features/cart/cartSlice";
+import useCart from "@/hooks/useCart";
 import { ShoppingCart, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import React, { useState } from "react";
 
 interface ProductCardProps {
   product: Product;

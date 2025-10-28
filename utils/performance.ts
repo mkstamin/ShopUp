@@ -1,6 +1,6 @@
 "use client";
 
-import { Product } from "@/lib/store";
+import { Product } from "@/features/cart/cartSlice";
 
 /**
  * Efficiently finds the top 10 products from a large dataset based on rating and price.
@@ -45,80 +45,8 @@ export function filterProductsByCategory(
 
 /**
  * Searches products by title with case-insensitive matching
- * Uses O(n*m) where m is average title length
  */
 export function searchProducts(products: Product[], query: string): Product[] {
   const lowerQuery = query.toLowerCase();
   return products.filter((p) => p.title.toLowerCase().includes(lowerQuery));
-}
-
-/**
- * Calculates order total with tax and shipping
- * O(1) time complexity
- */
-export function calculateOrderTotal(
-  subtotal: number,
-  taxRate = 0.1,
-  shippingCost = 0
-): number {
-  return subtotal + subtotal * taxRate + shippingCost;
-}
-
-/**
- * Validates email format
- * O(n) where n is email length
- */
-export function validateEmail(email: string): boolean {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
-
-/**
- * Validates credit card number using Luhn algorithm
- * O(n) where n is card number length
- */
-export function validateCardNumber(cardNumber: string): boolean {
-  const digits = cardNumber.replace(/\D/g, "");
-  if (digits.length !== 16) return false;
-
-  let sum = 0;
-  let isEven = false;
-
-  for (let i = digits.length - 1; i >= 0; i--) {
-    let digit = Number.parseInt(digits[i], 10);
-
-    if (isEven) {
-      digit *= 2;
-      if (digit > 9) {
-        digit -= 9;
-      }
-    }
-
-    sum += digit;
-    isEven = !isEven;
-  }
-
-  return sum % 10 === 0;
-}
-
-/**
- * Generates a unique order ID
- * O(1) time complexity
- */
-export function generateOrderId(): string {
-  return `ORD-${Date.now()}-${Math.random()
-    .toString(36)
-    .substr(2, 9)
-    .toUpperCase()}`;
-}
-
-/**
- * Formats currency values
- * O(n) where n is number of digits
- */
-export function formatCurrency(amount: number, currency = "USD"): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-  }).format(amount);
 }

@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import { ReduxProvider } from "@/lib/ReduxProvider";
+import { ReduxProvider } from "@/components/ReduxProvider";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ShopHub - E-Commerce Store",
+  title: "ShopUp - E-Commerce Store",
   description:
     "Modern e-commerce application built with Next.js and Tailwind CSS",
 };

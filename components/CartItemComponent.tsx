@@ -1,6 +1,7 @@
 "use client";
 
-import { CartItem, useCart } from "@/lib/store";
+import { CartItem } from "@/features/cart/cartSlice";
+import useCart from "@/hooks/useCart";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
 
