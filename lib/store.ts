@@ -10,6 +10,8 @@ import {
   useSelector,
   type TypedUseSelectorHook,
 } from "react-redux";
+import { persistReducer, persistStore } from "redux-persist";
+import storage from "redux-persist/lib/storage";
 
 // Types
 export interface Product {
@@ -93,13 +95,42 @@ const themeSlice = createSlice({
   },
 });
 
+const cartPersistConfig = {
+  key: "cart",
+  storage,
+  whitelist: ["items"],
+};
+
+const themePersistConfig = {
+  key: "theme",
+  storage,
+  whitelist: ["isDark"],
+};
+
+const persistedCartReducer = persistReducer(
+  cartPersistConfig,
+  cartSlice.reducer
+);
+const persistedThemeReducer = persistReducer(
+  themePersistConfig,
+  themeSlice.reducer
+);
+
 // Configure Store
 export const store = configureStore({
   reducer: {
-    cart: cartSlice.reducer,
-    theme: themeSlice.reducer,
+    cart: persistedCartReducer,
+    theme: persistedThemeReducer,
   },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: ["persist/PERSIST", "persist/REHYDRATE"],
+      },
+    }),
 });
+
+export const persistor = persistStore(store);
 
 // Export actions
 export const { addToCart, removeFromCart, updateQuantity, clearCart } =
