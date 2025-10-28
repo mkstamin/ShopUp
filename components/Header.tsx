@@ -3,16 +3,13 @@
 import { useCart, useTheme } from "@/lib/store";
 import { Moon, ShoppingCart, Sun } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 const Header = () => {
   const { getTotalItems } = useCart();
   const { isDark, toggleTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-
     if (isDark) {
       document.documentElement.classList.add("dark");
     }
@@ -24,7 +21,7 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
@@ -50,19 +47,17 @@ const Header = () => {
           </nav>
 
           <div className="flex items-center gap-4">
-            {mounted && (
-              <button
-                onClick={handleThemeToggle}
-                className="p-2 rounded-lg hover:bg-muted transition-colors"
-                aria-label="Toggle theme"
-              >
-                {isDark ? (
-                  <Sun className="h-5 w-5 text-foreground" />
-                ) : (
-                  <Moon className="h-5 w-5 text-foreground" />
-                )}
-              </button>
-            )}
+            <button
+              onClick={handleThemeToggle}
+              className="p-2 rounded-lg hover:bg-muted transition-colors"
+              aria-label="Toggle theme"
+            >
+              {isDark ? (
+                <Sun className="h-5 w-5 text-foreground" />
+              ) : (
+                <Moon className="h-5 w-5 text-foreground" />
+              )}
+            </button>
 
             <Link
               href="/cart"
