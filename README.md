@@ -33,7 +33,6 @@ A full-featured e-commerce application built with **Next.js 16**, **React 19**, 
 - **Tailwind CSS v4** - Utility-first CSS framework
 - **PostCSS** - CSS processing
 - **Lucide React** - Icon library (548+ icons)
-- **shadcn/ui** - Pre-built component library
 
 ### Development Tools
 
@@ -143,9 +142,6 @@ npm start
 │
 ├── utils/                       # Utility functions
 │   └── performance.ts           # Product filtering and search utilities
-│
-├── lib/                         # Library-level helpers
-│   └── utils.ts                 # Helper (e.g., `cn` for classnames)
 │
 ├── public/                      # Static assets
 │   ├── placeholder-_.{jpg,svg}  # Placeholder images
